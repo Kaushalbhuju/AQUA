@@ -7,81 +7,277 @@
   <title>Staff Attendance | Aqua Group</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <style>
-    :root { --navy: #17365d; --blue: #2563eb; --ink: #172033; --muted: #64748b; }
-    body { min-height: 100vh; background: #f4f7fb; color: var(--ink); }
+    :root {
+      --navy: #142d4e;
+      --navy-soft: #1d416a;
+      --ink: #172538;
+      --muted: #718096;
+      --line: #e5ebf2;
+      --canvas: #f4f7fb;
+      --green: #16845b;
+      --green-soft: #e7f5ee;
+      --amber: #bd7411;
+      --amber-soft: #fff4df;
+      --red: #c3434c;
+      --red-soft: #fff0f0;
+      --blue: #356fd5;
+      --blue-soft: #edf3ff;
+    }
+    body { min-height: 100vh; background: var(--canvas); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
     .topbar { background: var(--navy); color: #fff; }
-    .topbar-inner, .page { max-width: 1180px; }
-    .topbar-inner { min-height: 68px; }
-    .brand-mark { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: #ffffff20; font-weight: 700; }
+    .topbar-inner, .page { max-width: 1320px; }
+    .topbar-inner { min-height: 66px; }
+    .brand-mark { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: #ffffff20; font-weight: 800; letter-spacing: -.04em; }
+    .brand-sub { color: #b7c9dc; font-size: .84rem; }
     .page { margin: 0 auto; }
-    .card { border: 1px solid #e5eaf2; border-radius: 14px; box-shadow: 0 5px 18px #0f172a0a; }
-    .eyebrow { color: var(--blue); text-transform: uppercase; letter-spacing: .09em; font-size: .75rem; font-weight: 700; }
-    .table thead th { color: #52627a; background: #f8fafc; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
-    .table > :not(caption) > * > * { padding: .9rem .8rem; }
-    .form-select, .form-control { border-color: #d9e1ec; }
-    .staff-name { font-weight: 600; }
-    .staff-id { color: var(--muted); font-size: .9rem; }
-    .empty-state { padding: 3rem 1rem; text-align: center; color: var(--muted); }
+    .hero { border-radius: 20px; padding: 28px 30px; color: white; background: linear-gradient(115deg, #142d4e 0%, #1d416a 65%, #285980 100%); box-shadow: 0 14px 30px #17365d20; position: relative; overflow: hidden; }
+    .hero::after { content: ""; position: absolute; width: 250px; height: 250px; border: 1px solid #ffffff16; border-radius: 50%; right: -55px; top: -130px; box-shadow: 0 0 0 28px #ffffff08, 0 0 0 58px #ffffff05; pointer-events: none; }
+    .eyebrow { color: #b9d5f3; text-transform: uppercase; letter-spacing: .11em; font-size: .72rem; font-weight: 800; }
+    .hero-copy { color: #d2dfed; max-width: 640px; }
+    .hero-date { border: 1px solid #ffffff30; border-radius: 13px; background: #ffffff10; padding: 12px 16px; position: relative; z-index: 1; min-width: 190px; }
+    .hero-date-label { color: #b9d5f3; font-size: .72rem; text-transform: uppercase; letter-spacing: .09em; font-weight: 700; }
+    .card { border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 4px 16px #19324d08; }
+    .stat-card { height: 100%; padding: 17px 18px; background: white; }
+    .stat-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .stat-label { color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .035em; }
+    .stat-value { font-size: 1.7rem; line-height: 1.15; font-weight: 750; letter-spacing: -.04em; margin-top: 10px; }
+    .stat-detail { margin-top: 5px; color: var(--muted); font-size: .75rem; }
+    .stat-icon { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; font-weight: 800; font-size: 1rem; }
+    .tone-blue .stat-icon { color: var(--blue); background: var(--blue-soft); }
+    .tone-green .stat-icon { color: var(--green); background: var(--green-soft); }
+    .tone-amber .stat-icon { color: var(--amber); background: var(--amber-soft); }
+    .tone-red .stat-icon { color: var(--red); background: var(--red-soft); }
+    .completion-track { height: 5px; border-radius: 8px; background: #edf1f6; overflow: hidden; margin-top: 10px; }
+    .completion-fill { height: 100%; border-radius: inherit; background: var(--green); transition: width .2s ease; }
+    .section-title { font-size: .98rem; font-weight: 750; margin: 0; }
+    .section-subtitle { color: var(--muted); font-size: .82rem; margin: .28rem 0 0; }
+    .control-card { padding: 18px 20px; height: 100%; }
+    .form-label { color: #53647a; font-size: .76rem; font-weight: 700; }
+    .form-control, .form-select { min-height: 42px; border-color: #dce4ee; border-radius: 9px; color: var(--ink); font-size: .88rem; }
+    .form-control:focus, .form-select:focus { border-color: #83a9e5; box-shadow: 0 0 0 .2rem #356fd51a; }
+    .btn { border-radius: 9px; font-weight: 650; }
+    .btn-primary { background: #285fae; border-color: #285fae; }
+    .btn-success { background: #16845b; border-color: #16845b; }
+    .register-card { overflow: hidden; }
+    .register-head { padding: 19px 22px; border-bottom: 1px solid var(--line); }
+    .register-head-tools { min-width: min(100%, 460px); }
+    .table-wrap { max-height: min(66vh, 760px); overflow: auto; }
+    .table { --bs-table-hover-bg: #f7faff; }
+    .table thead th { position: sticky; top: 0; z-index: 2; color: #66778c; background: #f7f9fc; border-bottom: 1px solid var(--line); font-size: .7rem; text-transform: uppercase; letter-spacing: .075em; white-space: nowrap; padding: 13px 14px; }
+    .table tbody td { padding: 12px 14px; border-color: #edf1f5; vertical-align: middle; }
+    .staff-row[hidden], #no-staff-matches[hidden] { display: none; }
+    .staff-cell { display: flex; align-items: center; gap: 12px; min-width: 210px; }
+    .staff-avatar { flex: 0 0 38px; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; color: #285fae; background: #edf3ff; font-size: .78rem; font-weight: 800; text-transform: uppercase; }
+    .staff-photo { object-fit: cover; }
+    .staff-name { color: #21334a; font-weight: 700; font-size: .88rem; }
+    .staff-role { color: var(--muted); font-size: .75rem; margin-top: 2px; }
+    .staff-id { color: #53647a; font-size: .82rem; font-weight: 650; white-space: nowrap; }
+    .status-select { min-width: 140px; font-weight: 650; }
+    .note-input { min-width: 190px; }
+    .row-status { width: 7px; height: 7px; display: inline-block; border-radius: 50%; margin-right: 7px; vertical-align: 1px; background: #16845b; }
+    .register-foot { padding: 14px 20px; border-top: 1px solid var(--line); background: #fbfcfe; }
+    .empty-state { padding: 56px 20px; text-align: center; color: var(--muted); }
+    .empty-icon { width: 54px; height: 54px; display: grid; place-items: center; margin: 0 auto 16px; border-radius: 17px; color: #356fd5; background: var(--blue-soft); font-size: 1.3rem; font-weight: 800; }
+    .save-note { color: var(--muted); font-size: .78rem; }
+    .alert { border: 0; border-radius: 11px; }
+    @media (max-width: 767.98px) {
+      .hero { padding: 23px 21px; border-radius: 16px; }
+      .hero-date { width: 100%; }
+      .register-head { padding: 17px; }
+      .register-head-tools { min-width: 100%; }
+      .register-head-tools .form-control { flex: 1 1 180px; }
+      .register-foot { padding: 13px 16px; }
+    }
   </style>
 </head>
 <body>
 <header class="topbar">
   <div class="container topbar-inner d-flex align-items-center justify-content-between">
-    <div class="d-flex align-items-center gap-3"><span class="brand-mark">A</span><span class="fw-semibold">Aqua Group <span class="opacity-50">/</span> People</span></div>
+    <div class="d-flex align-items-center gap-3"><span class="brand-mark">A</span><div class="fw-semibold">Aqua Group <span class="brand-sub">/ People</span></div></div>
     <a class="btn btn-sm btn-outline-light" href="{% url 'dashboard:manager_dashboard' %}">Manager dashboard</a>
   </div>
 </header>
 
 <main class="container page py-4 py-lg-5">
-  <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
-    <div><div class="eyebrow mb-2">People operations</div><h1 class="h2 fw-bold mb-1">Staff attendance</h1><p class="text-secondary mb-0">Review and record daily attendance for registered staff.</p></div>
-  </div>
-
-  {% if messages %}{% for message in messages %}<div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">{{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>{% endfor %}{% endif %}
-
-  <section class="card p-3 p-md-4 mb-4">
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
-      <div><h2 class="h6 fw-bold mb-1">Attendance date</h2><p class="small text-secondary mb-0">Choose a date to view or update its records.</p></div>
-      <form method="get" class="d-flex align-items-end gap-2">
-        <div><label class="form-label small mb-1" for="date-filter">Date</label><input class="form-control" id="date-filter" type="date" name="date" value="{{ selected_date|date:'Y-m-d' }}"></div>
-        <button class="btn btn-primary">View</button>
-      </form>
+  <section class="hero mb-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-4 position-relative" style="z-index:1">
+      <div>
+        <div class="eyebrow mb-2">People operations</div>
+        <h1 class="h2 fw-bold mb-2">Staff attendance</h1>
+        <p class="hero-copy mb-0">A clear daily view of your team, attendance status, and outstanding records.</p>
+      </div>
+      <div class="hero-date">
+        <div class="hero-date-label mb-1">Selected attendance date</div>
+        <div class="fw-semibold">{{ selected_date|date:'l, F j, Y' }}</div>
+      </div>
     </div>
   </section>
 
-  <section class="card p-3 p-md-4 mb-4">
-    <div class="row align-items-end g-3">
-      <div class="col-lg"><h2 class="h6 fw-bold mb-1">Export attendance report</h2><p class="small text-secondary mb-0">Choose a date range. The workbook includes a staff-by-day overview, totals, and a detailed log.</p></div>
-      <form method="get" action="{% url 'manager:staff_attendance_export_excel' %}" class="col-lg-auto d-flex align-items-end flex-wrap gap-2">
-        <div><label class="form-label small mb-1" for="export-from">From</label><input class="form-control" id="export-from" type="date" name="date_from" value="{{ selected_date|date:'Y-m-01' }}" required></div>
-        <div><label class="form-label small mb-1" for="export-to">To</label><input class="form-control" id="export-to" type="date" name="date_to" value="{{ selected_date|date:'Y-m-d' }}" required></div>
-        <button class="btn btn-success">Export Excel</button>
-      </form>
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-{{ message.tags|default:'info' }}{% endif %} alert-dismissible fade show" role="alert">
+        {{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <section class="row g-3 mb-4" aria-label="Attendance summary">
+    <div class="col-6 col-md-4 col-xl-2"><article class="card stat-card tone-blue">
+      <div class="stat-top"><span class="stat-label">Team roster</span><span class="stat-icon" aria-hidden="true">◎</span></div>
+      <div class="stat-value">{{ attendance_summary.total }}</div><div class="stat-detail">registered staff</div>
+    </article></div>
+    <div class="col-6 col-md-4 col-xl-2"><article class="card stat-card tone-green">
+      <div class="stat-top"><span class="stat-label">Present</span><span class="stat-icon" aria-hidden="true">✓</span></div>
+      <div class="stat-value" data-stat-value="present">{{ attendance_summary.present }}</div><div class="stat-detail">current register status</div>
+    </article></div>
+    <div class="col-6 col-md-4 col-xl-2"><article class="card stat-card tone-amber">
+      <div class="stat-top"><span class="stat-label">Late</span><span class="stat-icon" aria-hidden="true">◷</span></div>
+      <div class="stat-value" data-stat-value="late">{{ attendance_summary.late }}</div><div class="stat-detail">current register status</div>
+    </article></div>
+    <div class="col-6 col-md-4 col-xl-2"><article class="card stat-card tone-red">
+      <div class="stat-top"><span class="stat-label">Absent</span><span class="stat-icon" aria-hidden="true">×</span></div>
+      <div class="stat-value" data-stat-value="absent">{{ attendance_summary.absent }}</div><div class="stat-detail">current register status</div>
+    </article></div>
+    <div class="col-6 col-md-4 col-xl-2"><article class="card stat-card tone-blue">
+      <div class="stat-top"><span class="stat-label">On leave</span><span class="stat-icon" aria-hidden="true">↗</span></div>
+      <div class="stat-value" data-stat-value="leave">{{ attendance_summary.leave }}</div><div class="stat-detail">current register status</div>
+    </article></div>
+    <div class="col-6 col-md-4 col-xl-2"><article class="card stat-card tone-green">
+      <div class="stat-top"><span class="stat-label">Saved records</span><span class="stat-icon" aria-hidden="true">▣</span></div>
+      <div class="stat-value"><span data-stat-value="saved">{{ attendance_summary.saved }}</span><span class="fs-6 text-secondary fw-normal"> / {{ attendance_summary.total }}</span></div>
+      <div class="completion-track" role="progressbar" aria-label="Attendance records saved" aria-valuenow="{{ attendance_summary.completion }}" aria-valuemin="0" aria-valuemax="100"><div class="completion-fill" style="width: {{ attendance_summary.completion }}%"></div></div>
+      <div class="stat-detail"><span data-stat-value="completion">{{ attendance_summary.completion }}</span>% recorded</div>
+    </article></div>
+  </section>
+
+  <section class="row g-3 mb-4">
+    <div class="col-lg-5">
+      <div class="card control-card">
+        <div class="mb-3"><h2 class="section-title">Attendance date</h2><p class="section-subtitle">Open the register for a different day.</p></div>
+        <form method="get" class="d-flex align-items-end gap-2 flex-wrap">
+          <div class="flex-grow-1"><label class="form-label mb-1" for="date-filter">Select date</label><input class="form-control" id="date-filter" type="date" name="date" value="{{ selected_date|date:'Y-m-d' }}"></div>
+          <button class="btn btn-primary px-4" type="submit">View date</button>
+        </form>
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <div class="card control-card">
+        <div class="mb-3"><h2 class="section-title">Export attendance report</h2><p class="section-subtitle">Download a staff-by-day overview, totals, and detailed log.</p></div>
+        <form method="get" action="{% url 'manager:staff_attendance_export_excel' %}" class="d-flex align-items-end gap-2 flex-wrap">
+          <div class="flex-grow-1"><label class="form-label mb-1" for="export-from">From</label><input class="form-control" id="export-from" type="date" name="date_from" value="{{ selected_date|date:'Y-m-01' }}" required></div>
+          <div class="flex-grow-1"><label class="form-label mb-1" for="export-to">To</label><input class="form-control" id="export-to" type="date" name="date_to" value="{{ selected_date|date:'Y-m-d' }}" required></div>
+          <button class="btn btn-outline-success px-3" type="submit">Export Excel</button>
+        </form>
+      </div>
     </div>
   </section>
 
-  <form method="post" class="card overflow-hidden">
+  <form method="post" class="card register-card">
     {% csrf_token %}<input type="hidden" name="date" value="{{ selected_date|date:'Y-m-d' }}">
-    <div class="px-3 px-md-4 py-3 border-bottom d-flex justify-content-between align-items-center">
-      <div><h2 class="h5 fw-bold mb-1">Daily register</h2><div class="small text-secondary">{{ selected_date|date:'l, F j, Y' }} <span class="mx-1">·</span> {{ staff_members|length }} staff</div></div>
-      {% if staff_members %}<button class="btn btn-success px-4">Save attendance</button>{% endif %}
+    <div class="register-head d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+      <div>
+        <div class="d-flex align-items-center gap-2 flex-wrap"><h2 class="section-title">Daily register</h2><span class="badge rounded-pill text-bg-light border">{{ attendance_summary.total }} staff</span></div>
+        <p class="section-subtitle">Set each staff member's status and add a note when needed.</p>
+      </div>
+      {% if staff_members %}
+      <div class="register-head-tools d-flex flex-wrap align-items-end gap-2">
+        <div class="flex-grow-1"><label class="visually-hidden" for="staff-search">Search staff</label><input class="form-control" id="staff-search" type="search" placeholder="Search name, ID, or role"></div>
+        <div><label class="visually-hidden" for="status-filter">Filter by status</label><select class="form-select" id="status-filter"><option value="">All statuses</option>{% for value,label in status_choices %}<option value="{{ value }}">{{ label }}</option>{% endfor %}</select></div>
+        <button class="btn btn-success px-4" type="submit">Save attendance</button>
+      </div>
+      {% endif %}
     </div>
     {% if staff_members %}
-    <div class="table-responsive"><table class="table table-hover align-middle mb-0">
-      <thead><tr><th class="ps-4" style="width:30%">Staff member</th><th style="width:17%">Staff ID</th><th style="width:20%">Status</th><th class="pe-4">Note</th></tr></thead>
-      <tbody>{% for staff in staff_members %}
-      <tr><td class="ps-4"><div class="staff-name">{{ staff.full_name }}</div></td><td class="staff-id">{{ staff.staff_id|default:'—' }}</td>
-        <td><select class="form-select" name="status_{{ staff.pk }}" aria-label="Attendance for {{ staff.full_name }}">
-          {% for value,label in status_choices %}<option value="{{ value }}" {% if staff.attendance_record and staff.attendance_record.status == value %}selected{% elif not staff.attendance_record and value == 'present' %}selected{% endif %}>{{ label }}</option>{% endfor %}
-        </select></td>
-        <td class="pe-4"><input class="form-control" name="note_{{ staff.pk }}" maxlength="500" value="{{ staff.attendance_record.note|default:'' }}" placeholder="Add a note (optional)"></td>
-      </tr>{% endfor %}</tbody>
-    </table></div>
-    <div class="p-3 px-md-4 border-top d-flex justify-content-end"><button class="btn btn-success px-4">Save attendance</button></div>
-    {% else %}<div class="empty-state"><h3 class="h5 text-dark">No staff records found</h3><p class="mb-3">Register staff before recording attendance.</p><a class="btn btn-primary" href="{% url 'manager:staff_list' %}">Open staff list</a></div>{% endif %}
+      <div class="table-wrap">
+        <table class="table table-hover align-middle mb-0">
+          <thead><tr><th class="ps-4" style="min-width:250px">Staff member</th><th style="min-width:130px">Staff ID</th><th style="min-width:170px">Attendance status</th><th style="min-width:240px">Note</th></tr></thead>
+          <tbody id="staff-table-body">
+            {% for staff in staff_members %}
+            <tr class="staff-row" data-status="{% if staff.attendance_record %}{{ staff.attendance_record.status }}{% else %}present{% endif %}" data-search="{{ staff.full_name }} {{ staff.staff_id|default:'' }} {{ staff.get_role_display }}">
+              <td class="ps-4">
+                <div class="staff-cell">
+                  {% with photo_url=staff.candidate_photo_display_url %}
+                    {% if photo_url %}<img class="staff-avatar staff-photo" src="{{ photo_url }}" alt="" loading="lazy" decoding="async">{% else %}<span class="staff-avatar" aria-hidden="true">{{ staff.full_name|slice:':1' }}</span>{% endif %}
+                  {% endwith %}
+                  <div><div class="staff-name">{{ staff.full_name }}</div><div class="staff-role">{{ staff.get_role_display }}</div></div>
+                </div>
+              </td>
+              <td class="staff-id">{{ staff.staff_id|default:'—' }}</td>
+              <td><label class="visually-hidden" for="status-{{ staff.pk }}">Attendance for {{ staff.full_name }}</label><select class="form-select status-select" id="status-{{ staff.pk }}" name="status_{{ staff.pk }}">
+                {% for value,label in status_choices %}<option value="{{ value }}" {% if staff.attendance_record and staff.attendance_record.status == value %}selected{% elif not staff.attendance_record and value == 'present' %}selected{% endif %}>{{ label }}</option>{% endfor %}
+              </select></td>
+              <td><label class="visually-hidden" for="note-{{ staff.pk }}">Note for {{ staff.full_name }}</label><input class="form-control note-input" id="note-{{ staff.pk }}" name="note_{{ staff.pk }}" maxlength="500" value="{{ staff.attendance_record.note|default:'' }}" placeholder="Optional note"></td>
+            </tr>
+            {% endfor %}
+            <tr id="no-staff-matches" hidden><td colspan="4" class="text-center text-secondary py-5">No staff match these filters.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="register-foot d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
+        <div><span class="fw-semibold small" id="visible-count">{{ attendance_summary.total }} staff shown</span><div class="save-note mt-1">New records start as Present. Save to record this date's changes.</div></div>
+        <button class="btn btn-success px-4" type="submit">Save attendance</button>
+      </div>
+    {% else %}
+      <div class="empty-state"><div class="empty-icon" aria-hidden="true">◎</div><h3 class="h5 text-dark fw-bold">No staff records found</h3><p class="mb-3">Register staff before recording attendance.</p><a class="btn btn-primary" href="{% url 'manager:staff_list' %}">Open staff list</a></div>
+    {% endif %}
   </form>
-  <p class="text-secondary small mt-3">Changes are saved for the selected date. Saving again updates that day’s records.</p>
 </main>
+
+<script>
+  (() => {
+    const rows = Array.from(document.querySelectorAll('.staff-row'));
+    const searchInput = document.getElementById('staff-search');
+    const statusFilter = document.getElementById('status-filter');
+    const countLabel = document.getElementById('visible-count');
+    const noMatchesRow = document.getElementById('no-staff-matches');
+    const summaryValues = Object.fromEntries(Array.from(document.querySelectorAll('[data-stat-value]')).map(el => [el.dataset.statValue, el]));
+
+    function updateSummary() {
+      const counts = { present: 0, late: 0, absent: 0, leave: 0 };
+      rows.forEach(row => {
+        const status = row.querySelector('.status-select').value;
+        if (Object.prototype.hasOwnProperty.call(counts, status)) counts[status] += 1;
+        row.dataset.status = status;
+      });
+      Object.entries(counts).forEach(([status, count]) => {
+        if (summaryValues[status]) summaryValues[status].textContent = count;
+      });
+      const saved = Number('{{ attendance_summary.saved }}');
+      const total = rows.length;
+      const completion = total ? Math.round(saved * 100 / total) : 0;
+      if (summaryValues.saved) summaryValues.saved.textContent = saved;
+      if (summaryValues.completion) summaryValues.completion.textContent = completion;
+      const progress = document.querySelector('.completion-track');
+      if (progress) {
+        progress.setAttribute('aria-valuenow', completion);
+        progress.firstElementChild.style.width = `${completion}%`;
+      }
+    }
+
+    function filterRows() {
+      const query = (searchInput?.value || '').trim().toLocaleLowerCase();
+      const selectedStatus = statusFilter?.value || '';
+      let visible = 0;
+      rows.forEach(row => {
+        const matchesText = row.dataset.search.toLocaleLowerCase().includes(query);
+        const matchesStatus = !selectedStatus || row.dataset.status === selectedStatus;
+        const show = matchesText && matchesStatus;
+        row.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (noMatchesRow) noMatchesRow.hidden = visible > 0;
+      if (countLabel) countLabel.textContent = `${visible} of ${rows.length} staff shown`;
+    }
+
+    rows.forEach(row => row.querySelector('.status-select').addEventListener('change', () => {
+      updateSummary();
+      filterRows();
+    }));
+    searchInput?.addEventListener('input', filterRows);
+    statusFilter?.addEventListener('change', filterRows);
+    updateSummary();
+  })();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

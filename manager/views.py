@@ -269,13 +269,29 @@ def staff_list(request):
 @login_required
 def staff_attendance(request):
     selected_date = parse_date(request.GET.get('date', '')) or timezone.localdate()
-    staff_members = StaffRegistration.objects.all().order_by('full_name')
+    staff_members = list(StaffRegistration.objects.all().order_by('full_name'))
     existing = {
         record.staff_id: record
         for record in StaffAttendance.objects.filter(attendance_date=selected_date)
     }
+    attendance_summary = {
+        'present': 0,
+        'late': 0,
+        'absent': 0,
+        'leave': 0,
+        'saved': len(existing),
+        'total': len(staff_members),
+    }
     for staff in staff_members:
         staff.attendance_record = existing.get(staff.pk)
+        # New rows start as Present in the register, so keep the summary aligned
+        # with the values the manager sees before saving.
+        status = staff.attendance_record.status if staff.attendance_record else 'present'
+        if status in attendance_summary:
+            attendance_summary[status] += 1
+    attendance_summary['completion'] = round(
+        attendance_summary['saved'] * 100 / attendance_summary['total']
+    ) if attendance_summary['total'] else 0
 
     if request.method == 'POST':
         submitted_date = parse_date(request.POST.get('date', ''))
@@ -303,6 +319,7 @@ def staff_attendance(request):
         'attendance': existing,
         'selected_date': selected_date,
         'status_choices': StaffAttendance.STATUS_CHOICES,
+        'attendance_summary': attendance_summary,
     })
 
 
