@@ -294,6 +294,7 @@ if translation_available:
         pass
 
 urlpatterns = [
+    path('api/v1/', include('rm_system.api_urls')),
     path('admin/', custom_admin_site.urls),
     path('favicon.ico', serve_media, {'path': '../static/images/logo.png'}),
     path('i18n/', include('django.conf.urls.i18n')),
